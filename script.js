@@ -40,6 +40,16 @@ const sectionObserver = new IntersectionObserver(entries => {
 }, { rootMargin: '-35% 0px -55% 0px' });
 sections.forEach(section => sectionObserver.observe(section));
 
+const roadProjectSlides = document.querySelectorAll('.project-three .project-slide');
+if (roadProjectSlides.length > 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  let currentRoadSlide = 0;
+  window.setInterval(() => {
+    roadProjectSlides[currentRoadSlide].classList.remove('active');
+    currentRoadSlide = (currentRoadSlide + 1) % roadProjectSlides.length;
+    roadProjectSlides[currentRoadSlide].classList.add('active');
+  }, 4500);
+}
+
 document.getElementById('year').textContent = new Date().getFullYear();
 
 // This static site has no server. The form prepares an email for the company.
